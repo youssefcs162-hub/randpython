@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — MedFlow</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+</head>
+<body>
+<div class="dashboard-layout">
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <a href="/" class="sidebar-logo" style="text-decoration:none">
+      <div class="sidebar-logo-mark">🏥</div>
+      <div>
+        <div class="sidebar-logo-text">Med<span>Flow</span></div>
+        <div class="sidebar-logo-sub">Hospital System</div>
+      </div>
+    </a>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+
+      <div class="nav-item" id="nav-overview" data-view="view-overview">
+        <span class="nav-item-icon">⊞</span>
+        <span>Overview</span>
+      </div>
+      <div class="nav-item" id="nav-appointments" data-view="view-appointments">
+        <span class="nav-item-icon">📅</span>
+        <span>Appointments</span>
+      </div>
+
+      <div class="nav-section-label">People</div>
+      <div class="nav-item" id="nav-doctors" data-view="view-doctors">
+        <span class="nav-item-icon">👨‍⚕️</span>
+        <span>Doctors</span>
+      </div>
+      <div class="nav-item" id="nav-patients" data-view="view-patients">
+        <span class="nav-item-icon">🧑‍🦯</span>
+        <span>Patients</span>
+      </div>
+
+      <div class="nav-section-label">System</div>
+      <div class="nav-item" id="nav-monitoring" data-view="view-monitoring">
+        <span class="nav-item-icon">📊</span>
+        <span>Monitoring</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar user-initials">A</div>
+        <div class="user-info">
+          <div class="user-name user-display-name">Admin</div>
+          <div class="user-role"><span class="badge badge-admin" style="font-size:10px;padding:2px 7px">admin</span></div>
+        </div>
+      </div>
+      <div class="nav-item" id="logout-btn-2" style="color:var(--danger);margin-top:4px">
+        <span class="nav-item-icon">⏻</span>
+        <span>Sign Out</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main Area ─────────────────────────────────────────── -->
+  <div class="main-area">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-menu-btn" id="topbar-menu-btn">☰</button>
+        <h1 class="topbar-page-title">Overview</h1>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-time" id="topbar-clock"></span>
+        <button class="btn btn-sm btn-secondary" id="logout-btn">⏻ Logout</button>
+        <div class="topbar-avatar user-initials">A</div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="page-content">
+
+      <!-- ════ VIEW: OVERVIEW ════ -->
+      <section class="view-section" id="view-overview">
+        <div style="margin-bottom:20px">
+          <h2 style="font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--text-primary);letter-spacing:-0.02em">
+            Good day, <span class="user-display-name">Admin</span> 👋
+          </h2>
+          <p style="font-size:13px;color:var(--text-muted);margin-top:4px">Here's what's happening in your hospital today.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card accent-cyan">
+            <div class="stat-card-icon">📅</div>
+            <div class="stat-card-label">Total Appointments</div>
+            <div class="stat-card-value" id="stat-total-appts">—</div>
+          </div>
+          <div class="stat-card accent-yellow">
+            <div class="stat-card-icon">🕐</div>
+            <div class="stat-card-label">Scheduled</div>
+            <div class="stat-card-value" id="stat-scheduled">—</div>
+          </div>
+          <div class="stat-card accent-green">
+            <div class="stat-card-icon">✓</div>
+            <div class="stat-card-label">Completed</div>
+            <div class="stat-card-value" id="stat-completed">—</div>
+          </div>
+          <div class="stat-card accent-red">
+            <div class="stat-card-icon">✕</div>
+            <div class="stat-card-label">Cancelled</div>
+            <div class="stat-card-value" id="stat-cancelled">—</div>
+          </div>
+          <div class="stat-card accent-cyan">
+            <div class="stat-card-icon">👨‍⚕️</div>
+            <div class="stat-card-label">Doctors</div>
+            <div class="stat-card-value" id="stat-doctors">—</div>
+          </div>
+          <div class="stat-card accent-purple">
+            <div class="stat-card-icon">🧑‍🦯</div>
+            <div class="stat-card-label">Patients</div>
+            <div class="stat-card-value" id="stat-patients">—</div>
+          </div>
+        </div>
+
+        <div class="table-section">
+          <div class="table-section-header">
+            <span class="table-section-title">Recent Appointments</span>
+            <button class="btn btn-sm btn-secondary" onclick="document.getElementById('nav-appointments').click()">View All →</button>
+          </div>
+          <div class="table-wrapper" style="border:none;border-radius:0">
+            <table class="data-table">
+              <thead><tr>
+                <th>ID</th><th>Patient</th><th>Doctor</th><th>Date & Time</th><th>Status</th>
+              </tr></thead>
+              <tbody id="recent-appts-tbody"><tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text-muted)"><div class="spinner" style="margin:0 auto 10px"></div>Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════ VIEW: APPOINTMENTS ════ -->
+      <section class="view-section" id="view-appointments">
+        <div class="section-header" style="margin-bottom:20px">
+          <div>
+            <h2 class="section-title">Appointments</h2>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:3px">
+              <span id="appt-count">0</span> total records
+            </p>
+          </div>
+          <div class="section-actions">
+            <div class="search-wrap">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input id="appt-search" class="form-input search-input" placeholder="Search patient, doctor..." style="width:220px" />
+            </div>
+            <select id="appt-filter-status" class="form-input form-select" style="width:150px">
+              <option value="">All statuses</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <button class="btn btn-primary" id="new-appt-btn">+ New Appointment</button>
+          </div>
+        </div>
+
+        <div class="table-section">
+          <div class="table-wrapper" style="border:none;border-radius:0">
+            <table class="data-table">
+              <thead><tr>
+                <th>ID</th><th>Patient</th><th>Doctor</th><th>Specialty</th><th>Date & Time</th><th>Status</th><th>Actions</th>
+              </tr></thead>
+              <tbody id="appointments-tbody"><tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text-muted)"><div class="spinner" style="margin:0 auto 10px"></div>Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════ VIEW: DOCTORS ════ -->
+      <section class="view-section" id="view-doctors">
+        <div class="section-header" style="margin-bottom:20px">
+          <h2 class="section-title">Doctors</h2>
+        </div>
+        <div class="table-section">
+          <div class="table-wrapper" style="border:none;border-radius:0">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Specialization</th><th>Actions</th></tr></thead>
+              <tbody id="doctors-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════ VIEW: PATIENTS ════ -->
+      <section class="view-section" id="view-patients">
+        <div class="section-header" style="margin-bottom:20px">
+          <h2 class="section-title">Patients</h2>
+        </div>
+        <div class="table-section">
+          <div class="table-wrapper" style="border:none;border-radius:0">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Age</th><th>Actions</th></tr></thead>
+              <tbody id="patients-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════ VIEW: MONITORING ════ -->
+      <section class="view-section" id="view-monitoring">
+        <div style="margin-bottom:20px;display:flex;align-items:center;justify-content:space-between">
+          <h2 class="section-title">System Monitoring</h2>
+          <span id="mon-status-badge" style="font-size:12px;color:var(--success);font-weight:600">● Online</span>
+        </div>
+
+        <div class="stats-grid" style="margin-bottom:20px">
+          <div class="stat-card accent-cyan">
+            <div class="stat-card-icon">🖥</div>
+            <div class="stat-card-label">Application</div>
+            <div class="stat-card-value" id="mon-app" style="font-size:16px;line-height:1.3">—</div>
+            <div class="stat-card-sub">v<span id="mon-version">—</span></div>
+          </div>
+          <div class="stat-card accent-cyan">
+            <div class="stat-card-icon">⏱</div>
+            <div class="stat-card-label">Uptime</div>
+            <div class="stat-card-value" id="mon-uptime" style="font-size:18px">—</div>
+          </div>
+          <div class="stat-card accent-green">
+            <div class="stat-card-icon">✓</div>
+            <div class="stat-card-label">Success Rate</div>
+            <div class="stat-card-value" id="mon-success">—</div>
+            <div class="stat-card-sub">
+              <div class="progress-bar-wrap" style="margin-top:8px"><div class="progress-bar-fill" id="mon-success-bar" style="width:0%"></div></div>
+            </div>
+          </div>
+          <div class="stat-card accent-yellow">
+            <div class="stat-card-icon">📨</div>
+            <div class="stat-card-label">Total Requests</div>
+            <div class="stat-card-value" id="mon-total">—</div>
+          </div>
+          <div class="stat-card accent-red">
+            <div class="stat-card-icon">⚠</div>
+            <div class="stat-card-label">Error Count</div>
+            <div class="stat-card-value" id="mon-errors">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon">⚡</div>
+            <div class="stat-card-label">Avg Response</div>
+            <div class="stat-card-value" id="mon-avg">—</div>
+            <div class="stat-card-sub">ms · P95: <span id="mon-p95">—</span>ms</div>
+          </div>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted)">Auto-refreshes every 15 seconds.</p>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ════ APPOINTMENT MODAL ════ -->
+<div class="modal-overlay" id="appt-modal-overlay">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-header">
+      <h3 class="modal-title" id="appt-modal-title">New Appointment</h3>
+      <button class="modal-close" id="appt-modal-close">✕</button>
+    </div>
+    <form id="appt-modal-form">
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Patient</label>
+          <select id="appt-patient-id" class="form-input form-select" required>
+            <option value="">Select patient...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Doctor</label>
+          <select id="appt-doctor-id" class="form-input form-select" required>
+            <option value="">Select doctor...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date & Time</label>
+          <input id="appt-datetime" type="datetime-local" class="form-input" required />
+        </div>
+        <div class="form-group" id="appt-status-group" style="display:none">
+          <label class="form-label">Status</label>
+          <select id="appt-status" class="form-input form-select">
+            <option value="scheduled">Scheduled</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="appt-modal-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="appt-modal-submit">
+          <span id="appt-modal-submit-text">Create Appointment</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/static/js/utils.js"></script>
+<script src="/static/js/api.js"></script>
+<script src="/static/js/admin.js"></script>
+<script>document.addEventListener('DOMContentLoaded', initAdminDashboard);</script>
+</body>
+</html>

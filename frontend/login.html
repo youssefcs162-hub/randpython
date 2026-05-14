@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — MedFlow Hospital System</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/auth.css" />
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-panel-left">
+    <div class="auth-brand">
+      <div class="auth-brand-icon">🏥</div>
+      <div class="auth-brand-name">Med<span>Flow</span></div>
+    </div>
+    <div class="auth-hero">
+      <div class="auth-hero-eyebrow">Hospital Appointment System</div>
+      <h1 class="auth-hero-title">Modern Healthcare<br>Management</h1>
+      <p class="auth-hero-desc">A unified platform for administrators, doctors, and patients to manage appointments with precision and ease.</p>
+      <div class="auth-features" style="margin-top:28px">
+        <div class="auth-feature"><div class="auth-feature-icon">🔐</div><div class="auth-feature-text"><strong>Role-Based Access</strong>Secure dashboards tailored to admins, doctors, and patients.</div></div>
+        <div class="auth-feature"><div class="auth-feature-icon">📅</div><div class="auth-feature-text"><strong>Appointment Management</strong>Book, track, and manage appointments in real-time.</div></div>
+        <div class="auth-feature"><div class="auth-feature-icon">📊</div><div class="auth-feature-text"><strong>Live Monitoring</strong>System metrics and health status at a glance.</div></div>
+      </div>
+    </div>
+    <div class="auth-footer-left">© 2024 MedFlow Hospital System · Secure</div>
+  </div>
+  <div class="auth-panel-right">
+    <div class="auth-form-box">
+      <div class="auth-form-header">
+        <h2 class="auth-form-title">Welcome back</h2>
+        <p class="auth-form-subtitle">Don't have an account? <a href="/register">Create one</a></p>
+      </div>
+      <div class="alert-error" id="login-error" role="alert"></div>
+      <form class="auth-form" id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email address</label>
+          <input id="login-email" type="email" class="form-input" placeholder="you@hospital.com" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input id="login-password" type="password" class="form-input" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="auth-submit" id="login-submit">
+          <span class="btn-text">Sign In</span>
+          <span class="btn-loader"><span class="spinner"></span>Signing in...</span>
+        </button>
+      </form>
+      <div class="demo-accounts">
+        <div class="demo-accounts-title">🔑 Demo Accounts — click to fill</div>
+        <div class="demo-account" data-email="admin@hospital.com" data-pass="admin123">
+          <span class="badge badge-admin demo-account-label">Admin</span>
+          <span style="font-size:12px;color:var(--text-muted)">admin@hospital.com</span>
+          <span class="demo-account-fill">Fill ↗</span>
+        </div>
+        <div class="demo-account" data-email="doctor@hospital.com" data-pass="doctor123">
+          <span class="badge badge-doctor demo-account-label">Doctor</span>
+          <span style="font-size:12px;color:var(--text-muted)">doctor@hospital.com</span>
+          <span class="demo-account-fill">Fill ↗</span>
+        </div>
+        <div class="demo-account" data-email="patient@hospital.com" data-pass="patient123">
+          <span class="badge badge-patient demo-account-label">Patient</span>
+          <span style="font-size:12px;color:var(--text-muted)">patient@hospital.com</span>
+          <span class="demo-account-fill">Fill ↗</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/static/js/utils.js"></script>
+<script src="/static/js/api.js"></script>
+<script src="/static/js/auth.js"></script>
+<script>document.addEventListener('DOMContentLoaded', initLoginPage);</script>
+</body>
+</html>

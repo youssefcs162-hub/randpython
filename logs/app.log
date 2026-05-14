@@ -1,0 +1,85 @@
+2026-05-13 05:02:48 | WARNING | cache.redis_client:32 - Redis not available: Timeout connecting to server. Running without cache.
+2026-05-13 05:03:40 | WARNING | cache.redis_client:32 - Redis not available: Timeout connecting to server. Running without cache.
+2026-05-13 05:03:59 | WARNING | cache.redis_client:32 - Redis not available: Timeout connecting to server. Running without cache.
+2026-05-13 05:10:12 | WARNING | cache.redis_client:32 - Redis not available: Timeout connecting to server. Running without cache.
+2026-05-13 05:10:12 | INFO | main:24 - Hospital Appointment System v1.0.0 started successfully
+2026-05-13 05:12:51 | INFO | main:30 - Hospital Appointment System shutdown completed
+2026-05-13 05:13:13 | WARNING | cache.redis_client:32 - Redis not available: Timeout connecting to server. Running without cache.
+2026-05-13 05:15:18 | WARNING | cache.redis_client:32 - Redis not available: Timeout connecting to server. Running without cache.
+2026-05-13 05:15:19 | INFO | main:24 - Hospital Appointment System v1.0.0 started successfully
+2026-05-13 05:51:07 | INFO | cache.redis_client:30 - Redis connected successfully
+2026-05-13 05:51:07 | INFO | main:24 - Hospital Appointment System v1.0.0 started successfully
+2026-05-13 06:25:24 | INFO | core.logging:33 - → GET / | client=127.0.0.1
+2026-05-13 06:25:25 | INFO | core.logging:37 - ← GET / | status=200 | 143.96ms
+2026-05-13 06:25:25 | INFO | core.logging:33 - → GET /favicon.ico | client=127.0.0.1
+2026-05-13 06:25:25 | INFO | core.logging:37 - ← GET /favicon.ico | status=404 | 3.53ms
+2026-05-13 06:25:27 | INFO | core.logging:33 - → GET /api/docs | client=127.0.0.1
+2026-05-13 06:25:27 | INFO | core.logging:37 - ← GET /api/docs | status=200 | 1.0ms
+2026-05-13 06:25:28 | INFO | core.logging:33 - → GET /openapi.json | client=127.0.0.1
+2026-05-13 06:25:28 | INFO | core.logging:37 - ← GET /openapi.json | status=200 | 82.45ms
+2026-05-13 06:25:31 | INFO | core.logging:33 - → GET /api/redoc | client=127.0.0.1
+2026-05-13 06:25:31 | INFO | core.logging:37 - ← GET /api/redoc | status=200 | 1.63ms
+2026-05-13 06:25:39 | INFO | core.logging:33 - → GET /dashboard | client=127.0.0.1
+2026-05-13 06:25:39 | INFO | core.logging:37 - ← GET /dashboard | status=200 | 2.87ms
+2026-05-13 06:26:41 | INFO | core.logging:33 - → POST /api/v1/auth/login | client=127.0.0.1
+2026-05-13 06:26:41 | WARNING | services.auth_service:33 - [AUTH] Failed login attempt for admin@test.com
+2026-05-13 06:26:41 | INFO | core.logging:37 - ← POST /api/v1/auth/login | status=401 | 64.56ms
+2026-05-13 06:26:43 | INFO | core.logging:33 - → POST /api/v1/auth/login | client=127.0.0.1
+2026-05-13 06:26:43 | WARNING | services.auth_service:33 - [AUTH] Failed login attempt for admin@test.com
+2026-05-13 06:26:43 | INFO | core.logging:37 - ← POST /api/v1/auth/login | status=401 | 8.0ms
+2026-05-13 06:26:43 | INFO | core.logging:33 - → POST /api/v1/auth/login | client=127.0.0.1
+2026-05-13 06:26:43 | WARNING | services.auth_service:33 - [AUTH] Failed login attempt for admin@test.com
+2026-05-13 06:26:43 | INFO | core.logging:37 - ← POST /api/v1/auth/login | status=401 | 7.98ms
+2026-05-13 06:26:44 | INFO | core.logging:33 - → POST /api/v1/auth/login | client=127.0.0.1
+2026-05-13 06:26:44 | WARNING | services.auth_service:33 - [AUTH] Failed login attempt for admin@test.com
+2026-05-13 06:26:44 | INFO | core.logging:37 - ← POST /api/v1/auth/login | status=401 | 7.2ms
+2026-05-13 06:27:10 | INFO | core.logging:33 - → POST /api/v1/auth/login | client=127.0.0.1
+2026-05-13 06:27:10 | WARNING | services.auth_service:33 - [AUTH] Failed login attempt for doctor@test.com
+2026-05-13 06:27:10 | INFO | core.logging:37 - ← POST /api/v1/auth/login | status=401 | 9.04ms
+2026-05-13 06:27:26 | INFO | core.logging:33 - → POST /api/v1/auth/login | client=127.0.0.1
+2026-05-13 06:27:26 | WARNING | services.auth_service:33 - [AUTH] Failed login attempt for admin@test.com
+2026-05-13 06:27:26 | INFO | core.logging:37 - ← POST /api/v1/auth/login | status=401 | 9.67ms
+2026-05-13 06:27:27 | INFO | core.logging:33 - → POST /api/v1/auth/login | client=127.0.0.1
+2026-05-13 06:27:27 | WARNING | services.auth_service:33 - [AUTH] Failed login attempt for admin@test.com
+2026-05-13 06:27:27 | INFO | core.logging:37 - ← POST /api/v1/auth/login | status=401 | 11.05ms
+2026-05-13 06:27:27 | INFO | core.logging:33 - → POST /api/v1/auth/login | client=127.0.0.1
+2026-05-13 06:27:27 | WARNING | services.auth_service:33 - [AUTH] Failed login attempt for admin@test.com
+2026-05-13 06:27:27 | INFO | core.logging:37 - ← POST /api/v1/auth/login | status=401 | 8.67ms
+2026-05-13 06:27:27 | INFO | core.logging:33 - → POST /api/v1/auth/login | client=127.0.0.1
+2026-05-13 06:27:27 | WARNING | services.auth_service:33 - [AUTH] Failed login attempt for admin@test.com
+2026-05-13 06:27:27 | INFO | core.logging:37 - ← POST /api/v1/auth/login | status=401 | 8.51ms
+2026-05-13 06:27:28 | INFO | core.logging:33 - → POST /api/v1/auth/login | client=127.0.0.1
+2026-05-13 06:27:28 | WARNING | services.auth_service:33 - [AUTH] Failed login attempt for admin@test.com
+2026-05-13 06:27:28 | INFO | core.logging:37 - ← POST /api/v1/auth/login | status=401 | 11.76ms
+2026-05-13 06:35:58 | INFO | core.logging:33 - → GET /health | client=127.0.0.1
+2026-05-13 06:35:58 | INFO | core.logging:37 - ← GET /health | status=200 | 2.0ms
+2026-05-13 06:35:58 | INFO | core.logging:33 - → GET /favicon.ico | client=127.0.0.1
+2026-05-13 06:35:58 | INFO | core.logging:37 - ← GET /favicon.ico | status=404 | 2.01ms
+2026-05-13 06:36:06 | INFO | core.logging:33 - → GET /api/docs | client=127.0.0.1
+2026-05-13 06:36:06 | INFO | core.logging:37 - ← GET /api/docs | status=200 | 1.0ms
+2026-05-13 06:36:07 | INFO | core.logging:33 - → GET /openapi.json | client=127.0.0.1
+2026-05-13 06:36:07 | INFO | core.logging:37 - ← GET /openapi.json | status=200 | 2.69ms
+2026-05-13 06:36:12 | INFO | core.logging:33 - → GET /dashboard | client=127.0.0.1
+2026-05-13 06:36:12 | INFO | core.logging:37 - ← GET /dashboard | status=200 | 1.99ms
+2026-05-13 09:47:43 | WARNING | cache.redis_client:32 - Redis not available: Timeout connecting to server. Running without cache.
+2026-05-13 09:47:44 | INFO | main:24 - Hospital Appointment System v1.0.0 started successfully
+2026-05-13 09:48:00 | INFO | core.logging:33 - → GET / | client=127.0.0.1
+2026-05-13 09:48:00 | INFO | core.logging:37 - ← GET / | status=200 | 132.88ms
+2026-05-13 09:48:00 | INFO | core.logging:33 - → GET /favicon.ico | client=127.0.0.1
+2026-05-13 09:48:00 | INFO | core.logging:37 - ← GET /favicon.ico | status=404 | 2.16ms
+2026-05-13 09:48:09 | INFO | core.logging:33 - → GET /api/docs | client=127.0.0.1
+2026-05-13 09:48:09 | INFO | core.logging:37 - ← GET /api/docs | status=200 | 1.82ms
+2026-05-13 09:48:11 | INFO | core.logging:33 - → GET /openapi.json | client=127.0.0.1
+2026-05-13 09:48:11 | INFO | core.logging:37 - ← GET /openapi.json | status=200 | 166.3ms
+2026-05-13 09:48:32 | INFO | core.logging:33 - → GET /admin-dashboard.html | client=127.0.0.1
+2026-05-13 09:48:32 | INFO | core.logging:37 - ← GET /admin-dashboard.html | status=404 | 1.81ms
+2026-05-13 09:48:32 | INFO | core.logging:33 - → GET /favicon.ico | client=127.0.0.1
+2026-05-13 09:48:32 | INFO | core.logging:37 - ← GET /favicon.ico | status=404 | 6.62ms
+2026-05-13 09:48:46 | INFO | core.logging:33 - → GET /doctor-dashboard.html | client=127.0.0.1
+2026-05-13 09:48:46 | INFO | core.logging:37 - ← GET /doctor-dashboard.html | status=404 | 3.01ms
+2026-05-13 09:48:46 | INFO | core.logging:33 - → GET /favicon.ico | client=127.0.0.1
+2026-05-13 09:48:46 | INFO | core.logging:37 - ← GET /favicon.ico | status=404 | 5.98ms
+2026-05-13 09:52:34 | INFO | main:30 - Hospital Appointment System shutdown completed
+2026-05-13 09:52:43 | WARNING | cache.redis_client:32 - Redis not available: Timeout connecting to server. Running without cache.
+2026-05-13 09:52:44 | INFO | main:38 - Hospital Appointment System v1.0.0 started successfully
+2026-05-13 09:52:47 | INFO | main:44 - Hospital Appointment System shutdown completed

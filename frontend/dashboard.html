@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital System — Monitoring Dashboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 { font-size: 1.25rem; font-weight: 600; color: #f8fafc; }
+    header span { font-size: 0.8rem; color: #94a3b8; }
+
+    #login-section {
+      max-width: 420px;
+      margin: 4rem auto;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    #login-section h2 { margin-bottom: 1.5rem; color: #f8fafc; }
+
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.35rem; }
+
+    input {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus { border-color: #3b82f6; }
+
+    button {
+      padding: 0.65rem 1.4rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.85; }
+    button.primary { background: #3b82f6; color: #fff; width: 100%; margin-top: 0.5rem; }
+    button.secondary { background: #334155; color: #e2e8f0; }
+
+    #error-msg { color: #f87171; font-size: 0.85rem; margin-top: 0.75rem; }
+
+    #dashboard { display: none; padding: 2rem; max-width: 1100px; margin: 0 auto; }
+
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+    .top-bar h2 { font-size: 1.1rem; color: #f8fafc; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.78rem; padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+    .badge.ok { background: #14532d; color: #86efac; }
+    .badge.err { background: #450a0a; color: #fca5a5; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot.green { background: #22c55e; }
+    .dot.red { background: #ef4444; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+    }
+    .card .label { font-size: 0.78rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+    .card .value { font-size: 2rem; font-weight: 700; color: #f8fafc; margin: 0.25rem 0; }
+    .card .sub { font-size: 0.8rem; color: #94a3b8; }
+
+    .card.accent-blue { border-color: #1d4ed8; }
+    .card.accent-green { border-color: #15803d; }
+    .card.accent-red { border-color: #b91c1c; }
+    .card.accent-yellow { border-color: #a16207; }
+
+    .section-title {
+      font-size: 0.85rem; font-weight: 600; color: #64748b;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      margin-bottom: 0.75rem;
+    }
+
+    .health-row {
+      display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;
+    }
+    .health-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      display: flex; align-items: center; gap: 0.75rem;
+      flex: 1; min-width: 200px;
+    }
+    .health-card .hc-label { font-size: 0.85rem; color: #94a3b8; }
+    .health-card .hc-value { font-size: 1rem; font-weight: 600; color: #f8fafc; }
+
+    #last-updated { font-size: 0.78rem; color: #475569; }
+
+    .progress-bar-wrap { background: #334155; border-radius: 999px; height: 8px; margin-top: 0.5rem; overflow: hidden; }
+    .progress-bar { height: 100%; border-radius: 999px; background: #22c55e; transition: width 0.5s ease; }
+    .progress-bar.warn { background: #f59e0b; }
+    .progress-bar.danger { background: #ef4444; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🏥 Hospital System</h1>
+  <span id="header-info">Monitoring Dashboard</span>
+</header>
+
+<!-- Login Form -->
+<div id="login-section">
+  <h2>🔐 Admin Login</h2>
+  <p style="font-size:0.85rem;color:#64748b;margin-bottom:1.25rem;">
+    Sign in with an <strong>admin</strong> account to view metrics.
+  </p>
+  <div class="form-group">
+    <label>Email</label>
+    <input type="email" id="email" placeholder="admin@hospital.com" />
+  </div>
+  <div class="form-group">
+    <label>Password</label>
+    <input type="password" id="password" placeholder="••••••••" />
+  </div>
+  <button class="primary" onclick="doLogin()">Sign In</button>
+  <div id="error-msg"></div>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard">
+  <div class="top-bar">
+    <h2>Live Metrics</h2>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <span id="last-updated"></span>
+      <span id="health-badge" class="badge ok"><span class="dot green"></span> Healthy</span>
+      <button class="secondary" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Health Cards -->
+  <div class="section-title">System Health</div>
+  <div class="health-row">
+    <div class="health-card">
+      <div>
+        <div class="hc-label">Application</div>
+        <div class="hc-value" id="hc-app">—</div>
+      </div>
+    </div>
+    <div class="health-card">
+      <div>
+        <div class="hc-label">Version</div>
+        <div class="hc-value" id="hc-version">—</div>
+      </div>
+    </div>
+    <div class="health-card">
+      <div>
+        <div class="hc-label">Uptime</div>
+        <div class="hc-value" id="hc-uptime">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Metric Cards -->
+  <div class="section-title">Request Metrics</div>
+  <div class="cards">
+    <div class="card accent-blue">
+      <div class="label">Total Requests</div>
+      <div class="value" id="m-total">—</div>
+      <div class="sub">since startup</div>
+    </div>
+    <div class="card accent-red">
+      <div class="label">Errors</div>
+      <div class="value" id="m-errors">—</div>
+      <div class="sub">HTTP 4xx / 5xx</div>
+    </div>
+    <div class="card accent-green">
+      <div class="label">Success Rate</div>
+      <div class="value" id="m-success">—</div>
+      <div class="sub">
+        <div class="progress-bar-wrap"><div class="progress-bar" id="m-success-bar"></div></div>
+      </div>
+    </div>
+    <div class="card accent-yellow">
+      <div class="label">Avg Response</div>
+      <div class="value" id="m-avg">—</div>
+      <div class="sub">milliseconds</div>
+    </div>
+    <div class="card">
+      <div class="label">P95 Response</div>
+      <div class="value" id="m-p95">—</div>
+      <div class="sub">milliseconds (95th pct)</div>
+    </div>
+  </div>
+
+  <div style="font-size:0.78rem;color:#475569;margin-top:1rem;">
+    Auto-refreshes every 10 seconds. Token stored in memory only.
+  </div>
+</div>
+
+<script>
+  let token = null;
+  let refreshTimer = null;
+
+  async function doLogin() {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const errEl = document.getElementById('error-msg');
+    errEl.textContent = '';
+
+    try {
+      const res = await fetch('/api/v1/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) { errEl.textContent = data.detail || 'Login failed'; return; }
+      if (data.user.role !== 'admin') {
+        errEl.textContent = 'Access denied — admin account required.';
+        return;
+      }
+      token = data.access_token;
+      document.getElementById('login-section').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      document.getElementById('header-info').textContent = `Logged in as ${data.user.name}`;
+      await loadHealth();
+      await loadMetrics();
+      refreshTimer = setInterval(async () => { await loadHealth(); await loadMetrics(); }, 10000);
+    } catch (e) {
+      errEl.textContent = 'Network error — is the API running?';
+    }
+  }
+
+  function logout() {
+    token = null;
+    clearInterval(refreshTimer);
+    document.getElementById('login-section').style.display = 'block';
+    document.getElementById('dashboard').style.display = 'none';
+    document.getElementById('header-info').textContent = 'Monitoring Dashboard';
+    document.getElementById('email').value = '';
+    document.getElementById('password').value = '';
+  }
+
+  async function loadHealth() {
+    try {
+      const res = await fetch('/health');
+      const data = await res.json();
+      document.getElementById('hc-app').textContent = data.app || '—';
+      document.getElementById('hc-version').textContent = data.version || '—';
+      const badge = document.getElementById('health-badge');
+      badge.className = 'badge ok';
+      badge.innerHTML = '<span class="dot green"></span> Healthy';
+    } catch {
+      const badge = document.getElementById('health-badge');
+      badge.className = 'badge err';
+      badge.innerHTML = '<span class="dot red"></span> Unreachable';
+    }
+  }
+
+  async function loadMetrics() {
+    try {
+      const res = await fetch('/api/v1/monitoring/stats', {
+        headers: { 'Authorization': `Bearer ${token}` },
+      });
+      if (res.status === 401) { logout(); return; }
+      const d = await res.json();
+
+      document.getElementById('m-total').textContent = d.total_requests ?? '—';
+      document.getElementById('m-errors').textContent = d.error_count ?? '—';
+      const sr = d.success_rate_percent ?? 0;
+      document.getElementById('m-success').textContent = sr + '%';
+      const bar = document.getElementById('m-success-bar');
+      bar.style.width = sr + '%';
+      bar.className = 'progress-bar' + (sr < 90 ? ' danger' : sr < 99 ? ' warn' : '');
+      document.getElementById('m-avg').textContent = d.average_response_time_ms ?? '—';
+      document.getElementById('m-p95').textContent = d.p95_response_time_ms ?? '—';
+
+      // Uptime
+      const up = d.uptime_seconds ?? 0;
+      const h = Math.floor(up / 3600), m = Math.floor((up % 3600) / 60), s = Math.floor(up % 60);
+      document.getElementById('hc-uptime').textContent =
+        `${h}h ${m}m ${s}s`;
+
+      document.getElementById('last-updated').textContent =
+        'Updated ' + new Date().toLocaleTimeString();
+    } catch (e) {
+      console.error('Metrics fetch failed', e);
+    }
+  }
+
+  // Allow Enter key to submit login
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && document.getElementById('login-section').style.display !== 'none') {
+      doLogin();
+    }
+  });
+</script>
+</body>
+</html>
